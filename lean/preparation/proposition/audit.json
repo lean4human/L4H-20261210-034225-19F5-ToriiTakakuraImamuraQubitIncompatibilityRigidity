@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Semidefinite positivity includes rank-one pure states as well as full-rank mixed states.",
+      "clause": "density-states",
+      "conclusion": "The domain of each restricted test and of the full-space test is this same density state space.",
+      "definitions": "CStarMatrix order expresses matrix positivity and the trace equation imposes trace one.",
+      "dependencies": "The definition uses Mathlib matrix trace, C-star matrix order and the two-element index type.",
+      "hypotheses": "Both dimension two and the two density conditions are built into the type of a state.",
+      "nonvacuity": "Half the identity is a positive matrix with trace one and witnesses an inhabited state space.",
+      "quantifiers": "Every quantified state belongs to the subtype of two by two complex density matrices.",
+      "scope_and_credit": "Section II defines the density space and specializes it to a single qubit in Example 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit vectors yield sharp effects and the zero vector produces the same half-identity effect at both outcomes.",
+      "clause": "unbiased-effects",
+      "conclusion": "The identity and the signed Pauli combination are added and then multiplied by one half.",
+      "definitions": "The explicit matrix has diagonal coefficients v_z and minus v_z, and the two off-diagonal entries are v_x minus or plus the imaginary unit times v_y.",
+      "dependencies": "The formula uses real Euclidean coordinates, complex matrix arithmetic and the imaginary unit from Mathlib.",
+      "hypotheses": "Every observable argument used in the target has a real Bloch vector in the closed unit ball.",
+      "nonvacuity": "The x unit vector gives the two complementary spectral projections of the first Pauli matrix.",
+      "quantifiers": "The two outcome indices zero and one represent the positive and negative sign respectively.",
+      "scope_and_credit": "The formula is the unbiased specialization in Eq. (3), with the two outcomes encoded by Fin 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed, so four outcome labels may include outcomes of zero probability.",
+      "clause": "joint-povm",
+      "conclusion": "Summing over the opposite coordinate yields the two coordinate marginal observables.",
+      "definitions": "The four effects are individually positive semidefinite and their finite sum is the identity.",
+      "dependencies": "The finite product index, positive semidefinite predicate and finite sum come from Mathlib.",
+      "hypotheses": "The witness normalization and componentwise positivity are required for every chosen witness.",
+      "nonvacuity": "Assigning the identity divided by four to each joint outcome gives a normalized POVM.",
+      "quantifiers": "The joint witness has one effect for each pair of independently varying binary outcomes.",
+      "scope_and_credit": "Example 1 supplies the product-outcome joint observable used here for two binary observables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty set the trace comparisons are vacuous. For a singleton, products of the two outcome distributions give a joint witness with scalar effects.",
+      "clause": "restricted-marginals",
+      "conclusion": "Both marginals reproduce the corresponding outcome probabilities of the given pair throughout the specified set.",
+      "definitions": "The first marginal fixes the first coordinate and the second fixes the second coordinate. The trace of the density matrix times an effect is its Born probability.",
+      "dependencies": "The trace pairs effects with the underlying ordinary matrix of the density state and the finite sums implement the two marginal operators.",
+      "hypotheses": "Each state is in the specified set and the same joint witness supplies the two families of marginals.",
+      "nonvacuity": "A pair that has a joint observable on all states provides a witness on every restricted subset.",
+      "quantifiers": "A single joint POVM is chosen for the pair and set before quantifying over all states and outcomes.",
+      "scope_and_credit": "Definition 2 and Eq. (7) permit compatible replacement observables. Marginals of a joint POVM for them provide exactly this witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vectors of norm one are included. For equal lengths at most one over the square root of two, Eq. (4) gives compatibility by the parallelogram law and Cauchy–Schwarz.",
+      "clause": "admissible-vectors",
+      "conclusion": "The comparison allows the lengths to vary independently under those admissibility conditions.",
+      "definitions": "BlochVector is the three-coordinate real Euclidean space, so its norm is the Euclidean norm.",
+      "dependencies": "Mathlib supplies EuclideanSpace. Equation (4) explains the lower threshold for equal lengths in Proposition 7.",
+      "hypotheses": "The closed-ball bounds and the two separate incompatibility premises apply to both pairs.",
+      "nonvacuity": "An orthogonal pair with lengths one and four fifths has the sum in Eq. (4) equal to twice the square root of forty-one twenty-fifths, exceeding two.",
+      "quantifiers": "The target quantifies over every two indexed pairs and imposes a norm bound on each of the four vectors.",
+      "scope_and_credit": "Section V explicitly asks to remove the within-pair equalities of lengths under the incompatible-pair setting of Section IV A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the compatibility criterion counts as compatible. Parallel or zero vectors give compatible pairs under the norm bounds.",
+      "clause": "full-space-incompatibility",
+      "conclusion": "These premises restrict the proposed rigidity to the incompatible equivalence classes considered in Section IV A.",
+      "definitions": "The predicate negates the existence of a joint witness reproducing the pair on the full density state space.",
+      "dependencies": "Agreement on all density states determines the Hermitian marginals and recovers the usual joint measurability of Definition 1.",
+      "hypotheses": "The target assumes both full-space incompatibility predicates before the main biconditional.",
+      "nonvacuity": "Orthogonal unit vectors give a sum of two times the square root of two in Eq. (4), so the premise has witnesses.",
+      "quantifiers": "Incompatibility is tested separately for each of the two universally quantified pairs.",
+      "scope_and_credit": "Section IV A explicitly focuses on incompatible pairs because all compatible pairs are operationally equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty, singleton and whole state sets are included alongside every other state subset.",
+      "clause": "operational-equivalence",
+      "conclusion": "The universally quantified inner biconditional is the left side of the outer biconditional with signed permutation.",
+      "definitions": "Definition 4 gives one implication of compatibility for each subset. Definition 5 requires both comparisons.",
+      "dependencies": "The comparison uses both instances of Definition 4 and the compatibility witness quantified in Definition 2.",
+      "hypotheses": "The whole proposition assumes two incompatible pairs, while the comparison ranges over all subsets.",
+      "nonvacuity": "An incompatible pair compared with itself satisfies the two implications on every subset.",
+      "quantifiers": "Both implications hold on each arbitrary common subset of the density state space.",
+      "scope_and_credit": "The mutual comparison is Definition 5. The restricted families of planes analyzed by the authors occur within the full domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permutation may be the identity or the swap, and either sign is available separately at each index.",
+      "clause": "signed-permutation",
+      "conclusion": "Agreement forces the signed permutation. Conversely, swapping the joint coordinates and relabelling their outcomes preserve the compatibility comparison.",
+      "definitions": "The index permutation is a bijection of two observables, with an independent sign plus or minus one for each index.",
+      "dependencies": "Equiv.Perm and real scalar multiplication implement the two operations used in the paper.",
+      "hypotheses": "The forward implication assumes two admissible incompatible pairs and agreement on every common state set.",
+      "nonvacuity": "Identical incompatible pairs supply the identity witness with positive signs. Swapping the two entries supplies another admissible instance.",
+      "quantifiers": "One permutation and a sign function witness both required vector equalities together.",
+      "scope_and_credit": "The paper gives the reverse direction on p. 8 and establishes restricted forward cases in Proposition 7 and Theorem 1. Section V asks for the general forward direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f15102b056e60aa5f637b0d84d3b42ee93447ab3c92f1eb94cab6181c174154",
+  "repository": "lean4human/L4H-20261210-034225-19F5-ToriiTakakuraImamuraQubitIncompatibilityRigidity",
+  "reviewer_operation": "site-review-Au3ZUQYziS-BjPWNvSerlb_Bv9etTryaAQy8wQpkweM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight audited clauses account for the state space, unbiased effects, normalized joint POVM, both probability margins, all four closed-ball inputs, both incompatibility premises, the equivalence on every common state set and the signed permutation. These obligations cover the generalization asked in Section V with the scope and reverse implication from Section IV A. Both locale payloads agree with the publication receipt and the mathematical content of the frozen manuscript.",
+  "source_digest": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344",
+  "target_id": "proposition"
+}

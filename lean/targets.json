@@ -24,6 +24,30 @@
           "value": "这道题考察所有能够检出不相容性的受限态集能否确定一对不相容可观测量，只容许交换可观测量与重标记结果。它涵盖同一对中两个可观测量的锐度不同的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The unit-ball boundary is included and joint effects may be zero. Compatible degenerate pairs fail the outer incompatibility premises. Empty and singleton state sets are covered by the inner quantifier.",
+        "correspondence": {
+          "conclusion": "Agreement on restricted compatibility holds for every shared state set if and only if the second pair is a signed permutation of the first.",
+          "correspondence": "Finite indices encode both observables and their outcomes. Definition 2 and Eq. (7) give the trace conditions, and Definitions 4–5 give the inner equivalence for each state set. The sign function encodes independent relabellings.",
+          "definitions": "Section II uses trace-one positive density matrices, unbiased Pauli effects and restricted compatibility. The target implements the latter with a four-outcome joint POVM and matching Born probabilities on the specified states.",
+          "hypotheses": "Each of the four real Bloch vectors belongs to the closed unit ball and each pair is incompatible on the whole state space. Section V removes the two equalities of lengths.",
+          "reviewer": "site-review-Au3ZUQYziS-BjPWNvSerlb_Bv9etTryaAQy8wQpkweM",
+          "scope": "The target preserves the two incompatible pairs and allows arbitrary Bloch lengths. Proposition 7 and Theorem 1 give restricted cases. The separate Fig. 4 conjecture addresses a one-direction operational comparison.",
+          "source_statement": "Section V, p. 13 of arXiv:2509.08284v2 asks whether Proposition 7 extends without the two within-pair equal-length constraints. Section IV A, p. 8 supplies the incompatible-pair context and the reverse implication."
+        },
+        "dependencies": "The target imports Mathlib for finite products, matrix order, trace and Euclidean norms. The paper correspondence uses Definitions 1, 2, 4 and 5 and Eqs. (3), (4) and (7). The solution candidate cites the fixed TrureTuring declaration.",
+        "domains": "The vectors lie in three-dimensional real Euclidean space and the states are trace-one positive matrices on a single qubit. The comparison covers every subset of those states and uses the product of two binary outcome sets for each witness.",
+        "evidence": {
+          "audit_sha256": "7a31f44651d2a95f9a316f1cf63cb2b33311395eac3238791f40a30863088ee2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f15102b056e60aa5f637b0d84d3b42ee93447ab3c92f1eb94cab6181c174154"
+        },
+        "nonvacuity": "Equation (4) makes orthogonal vectors of lengths one and four fifths an incompatible pair. The pair can be used on both sides, with the identity permutation and two positive signs.",
+        "preparer": "site-publication-a147243dd75a69d40def18f648d39e27f628a960",
+        "reviewer": "site-review-Au3ZUQYziS-BjPWNvSerlb_Bv9etTryaAQy8wQpkweM",
+        "source_sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344",
+        "target_digest": "2991df4145bd642bf24ce3c92478c597f2de9a20dfdca8c7c412c8b3a14302d3"
+      },
       "source": {
         "authors": [
           "Kensei Torii",
@@ -36,7 +60,7 @@
         "revision": "a147243dd75a69d40def18f648d39e27f628a960",
         "sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2991df4145bd642bf24ce3c92478c597f2de9a20dfdca8c7c412c8b3a14302d3"
     }
   }
