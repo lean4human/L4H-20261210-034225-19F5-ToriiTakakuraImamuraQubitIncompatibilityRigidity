@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal D(\\mathbb C^2)$ be the set of positive semidefinite $2\\times2$ complex matrices of trace one.",
+      "id": "density-states",
+      "lean_fragment": "def ToriiQubit.DensityState :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Bloch vector $v\\in\\mathbb R^3$ with $\\|v\\|\\le 1$, the unbiased binary observable $A^v$ has effects\n$$\nA^v(s)=\\tfrac12(I+s\\,v\\cdot\\sigma),\\qquad s\\in\\{-1,1\\},\n$$\nwhere $\\sigma=(\\sigma_x,\\sigma_y,\\sigma_z)$ is the Pauli triple.",
+      "id": "unbiased-effects",
+      "lean_fragment": "noncomputable def ToriiQubit.bloch (v : ToriiQubit.BlochVector) : ToriiQubit.Matrix₂ :=\n  !![(v 2 : ℂ), (v 0 : ℂ) - Complex.I * (v 1 : ℂ);\n    (v 0 : ℂ) + Complex.I * (v 1 : ℂ), -(v 2 : ℂ)]\n\n/-- The effects in Eq. (3), with indices 0 and 1 denoting the two signs. -/\nnoncomputable def ToriiQubit.effect (v : ToriiQubit.BlochVector) (s : Fin 2) :\n    ToriiQubit.Matrix₂ :=\n  (1 / 2 : ℂ) • ((1 : ToriiQubit.Matrix₂) +\n    (if s = 0 then (1 : ℂ) else -1) • ToriiQubit.bloch v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a four-outcome POVM $G=(G_{st})_{s,t\\in\\{-1,1\\}}$, with each $G_{st}\\succeq0$ and $\\sum_{s,t}G_{st}=I$",
+      "id": "joint-povm",
+      "lean_fragment": "def ToriiQubit.IsPOVM (G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂) : Prop :=\n  (∀ x, (G x).PosSemidef) ∧ ∑ x, G x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all $\\rho\\in S$ and all signs $s,t$,\n$$\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{su}\\right)=\\operatorname{Tr}(\\rho A^{a_1}(s)),\n\\qquad\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{ut}\\right)=\\operatorname{Tr}(\\rho A^{a_2}(t)).\n$$\nThe sums over $u$ run over both signs.",
+      "id": "restricted-marginals",
+      "lean_fragment": "noncomputable def ToriiQubit.marginal (G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂)\n    (i s : Fin 2) : ToriiQubit.Matrix₂ :=\n  if i = 0 then ∑ t : Fin 2, G (s, t) else ∑ t : Fin 2, G (t, s)\n\n/-- Definition 2 for a pair of binary qubit observables. -/\ndef ToriiQubit.SCompatible (S : Set ToriiQubit.DensityState)\n    (a : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ∃ G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂, ToriiQubit.IsPOVM G ∧\n    ∀ ρ ∈ S, ∀ i s : Fin 2,\n      Matrix.trace (CStarMatrix.ofMatrix.symm ρ.1 * ToriiQubit.marginal G i s) =\n        Matrix.trace (CStarMatrix.ofMatrix.symm ρ.1 * ToriiQubit.effect (a i) s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of $a_1,a_2,b_1,b_2$ is in the closed unit ball of $\\mathbb R^3$. Both pairs are incompatible on the full qubit state space.",
+      "id": "admissible-vectors",
+      "lean_fragment": "  ∀ a b : Fin 2 → ToriiQubit.BlochVector,\n    (∀ i, ‖a i‖ ≤ 1) → (∀ i, ‖b i‖ ≤ 1) →\n    ToriiQubit.Incompatible a → ToriiQubit.Incompatible b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pair is incompatible if it fails this condition for $S=\\mathcal D(\\mathbb C^2)$.",
+      "id": "full-space-incompatibility",
+      "lean_fragment": "def ToriiQubit.Incompatible (a : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ¬ ToriiQubit.SCompatible (Set.univ : Set ToriiQubit.DensityState) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl[\\forall S\\subseteq\\mathcal D(\\mathbb C^2),\\\n A\\text{ is }S\\text{-compatible}\\ \\Longleftrightarrow\\\n B\\text{ is }S\\text{-compatible}\\bigr]",
+      "id": "operational-equivalence",
+      "lean_fragment": "    ((∀ S : Set ToriiQubit.DensityState, ToriiQubit.SCompatible S a ↔\n        ToriiQubit.SCompatible S b) ↔ ToriiQubit.SignedPermutation a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " \\ \\Longleftrightarrow\\\n \\bigl[\\exists \\pi\\in\\mathfrak S_2,\\ \\exists\\varepsilon_1,\\varepsilon_2\\in\\{-1,1\\},\\\n b_i=\\varepsilon_i a_{\\pi(i)}\\text{ for }i=1,2\\bigr]?",
+      "id": "signed-permutation",
+      "lean_fragment": "def ToriiQubit.SignedPermutation (a b : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ∃ (π : Equiv.Perm (Fin 2)) (ε : Fin 2 → ℝ),\n    (∀ i, ε i = 1 ∨ ε i = -1) ∧ ∀ i, b i = ε i • a (π i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a147243dd75a69d40def18f648d39e27f628a960",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formulates the arbitrary-length extension by comparing two incompatible pairs of unbiased binary qubit observables on each common state subset and relating that agreement to independent outcome relabelling and exchange of observables.",
+      "credit": "Kensei Torii, Ryo Takakura and Ryotaro Imamura pose the arbitrary-length extension in Section V of arXiv:2509.08284v2. Section IV A supplies the reverse implication, Proposition 7 the within-pair equal-length case, and Theorem 1 the common-sharpness mutually unbiased case. The fixed TrureTuring result proves the full biconditional.",
+      "motivation": "Operational comparison records the state sets that detect incompatibility. The question asks how much these tests determine about an incompatible qubit pair when measurement sharpness can vary.",
+      "statement": "Let $\\mathcal D(\\mathbb C^2)$ be the set of positive semidefinite $2\\times2$ complex matrices of trace one. For a Bloch vector $v\\in\\mathbb R^3$ with $\\|v\\|\\le 1$, the unbiased binary observable $A^v$ has effects\n$$\nA^v(s)=\\tfrac12(I+s\\,v\\cdot\\sigma),\\qquad s\\in\\{-1,1\\},\n$$\nwhere $\\sigma=(\\sigma_x,\\sigma_y,\\sigma_z)$ is the Pauli triple.\n\nFor $S\\subseteq\\mathcal D(\\mathbb C^2)$, a pair $A=(A^{a_1},A^{a_2})$ is $S$-compatible if there exists a four-outcome POVM $G=(G_{st})_{s,t\\in\\{-1,1\\}}$, with each $G_{st}\\succeq0$ and $\\sum_{s,t}G_{st}=I$, such that for all $\\rho\\in S$ and all signs $s,t$,\n$$\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{su}\\right)=\\operatorname{Tr}(\\rho A^{a_1}(s)),\n\\qquad\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{ut}\\right)=\\operatorname{Tr}(\\rho A^{a_2}(t)).\n$$\nThe sums over $u$ run over both signs. A pair is incompatible if it fails this condition for $S=\\mathcal D(\\mathbb C^2)$.\n\nLet $A=(A^{a_1},A^{a_2})$ and $B=(A^{b_1},A^{b_2})$ be two incompatible pairs. Is it true that\n$$\n\\bigl[\\forall S\\subseteq\\mathcal D(\\mathbb C^2),\\\n A\\text{ is }S\\text{-compatible}\\ \\Longleftrightarrow\\\n B\\text{ is }S\\text{-compatible}\\bigr]\n \\ \\Longleftrightarrow\\\n \\bigl[\\exists \\pi\\in\\mathfrak S_2,\\ \\exists\\varepsilon_1,\\varepsilon_2\\in\\{-1,1\\},\\\n b_i=\\varepsilon_i a_{\\pi(i)}\\text{ for }i=1,2\\bigr]?\n$$\nThe Bloch lengths may vary independently in the closed unit ball, subject to the two incompatibility assumptions.",
+      "title": "Operational equivalence of incompatible unbiased qubit pairs (Torii–Takakura–Imamura, Proposition 7 generalization)"
+    },
+    "zh": {
+      "contribution": "命题把任意长度的推广写为一个充要关系。在每个共用态集上比较两对不相容无偏二结果量子比特可观测量的相容性，要求处处一致恰好对应交换可观测量及独立重标记结果。",
+      "credit": "Torii、Takakura 与 Imamura 在 arXiv:2509.08284v2 第 V 节提出任意长度的推广。第 IV A 节给出重标记方向，命题 7 证明每一对内部等长的情形，定理 1 证明其中一对为共同锐度的互无偏可观测量的情形。固定的 TrureTuring 声明证明完整充要命题。",
+      "motivation": "操作比较记录哪些态集能够检出测量的不相容性。原题询问两个测量的锐度可以变化时，这些检验能在多大程度上确定一对不相容量子比特可观测量。",
+      "statement": "设 $\\mathcal D(\\mathbb C^2)$ 是迹为一的 $2\\times2$ 复半正定矩阵全体。对满足 $\\|v\\|\\le 1$ 的布洛赫向量 $v\\in\\mathbb R^3$，无偏二结果可观测量 $A^v$ 的效应为\n$$\nA^v(s)=\\tfrac12(I+s\\,v\\cdot\\sigma),\\qquad s\\in\\{-1,1\\},\n$$\n其中 $\\sigma=(\\sigma_x,\\sigma_y,\\sigma_z)$ 是泡利矩阵三元组。\n\n对 $S\\subseteq\\mathcal D(\\mathbb C^2)$，若存在四结果 POVM $G=(G_{st})_{s,t\\in\\{-1,1\\}}$，满足各 $G_{st}\\succeq0$ 且 $\\sum_{s,t}G_{st}=I$，并且对所有 $\\rho\\in S$ 与所有符号 $s,t$ 均有\n$$\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{su}\\right)=\\operatorname{Tr}(\\rho A^{a_1}(s)),\n\\qquad\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{ut}\\right)=\\operatorname{Tr}(\\rho A^{a_2}(t)),\n$$\n则称 $A=(A^{a_1},A^{a_2})$ 为 $S$-相容。求和指标 $u$ 遍历两个符号。若一对可观测量在 $S=\\mathcal D(\\mathbb C^2)$ 时不满足该条件，则称这一对不相容。\n\n设 $A=(A^{a_1},A^{a_2})$ 和 $B=(A^{b_1},A^{b_2})$ 均不相容。下列等价关系是否成立？\n$$\n\\bigl[\\forall S\\subseteq\\mathcal D(\\mathbb C^2),\\\n A\\text{ 为 }S\\text{-相容}\\ \\Longleftrightarrow\\\n B\\text{ 为 }S\\text{-相容}\\bigr]\n \\ \\Longleftrightarrow\\\n \\bigl[\\exists \\pi\\in\\mathfrak S_2,\\ \\exists\\varepsilon_1,\\varepsilon_2\\in\\{-1,1\\},\\\n b_i=\\varepsilon_i a_{\\pi(i)}\\quad(i=1,2)\\bigr].\n$$\n在满足两对均不相容的条件下，四个布洛赫向量可在闭单位球内独立取值。",
+      "title": "不相容无偏量子比特可观测量对的操作等价性（Torii–Takakura–Imamura 命题 7 的推广）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034225-19F5-ToriiTakakuraImamuraQubitIncompatibilityRigidity",
+  "review_scope": {
+    "boundary_cases": "The unit-ball boundary is included and joint effects may be zero. Compatible degenerate pairs fail the outer incompatibility premises. Empty and singleton state sets are covered by the inner quantifier.",
+    "correspondence": {
+      "conclusion": "Agreement on restricted compatibility holds for every shared state set if and only if the second pair is a signed permutation of the first.",
+      "correspondence": "Finite indices encode both observables and their outcomes. Definition 2 and Eq. (7) give the trace conditions, and Definitions 4–5 give the inner equivalence for each state set. The sign function encodes independent relabellings.",
+      "definitions": "Section II uses trace-one positive density matrices, unbiased Pauli effects and restricted compatibility. The target implements the latter with a four-outcome joint POVM and matching Born probabilities on the specified states.",
+      "hypotheses": "Each of the four real Bloch vectors belongs to the closed unit ball and each pair is incompatible on the whole state space. Section V removes the two equalities of lengths.",
+      "reviewer": "site-review-Au3ZUQYziS-BjPWNvSerlb_Bv9etTryaAQy8wQpkweM",
+      "scope": "The target preserves the two incompatible pairs and allows arbitrary Bloch lengths. Proposition 7 and Theorem 1 give restricted cases. The separate Fig. 4 conjecture addresses a one-direction operational comparison.",
+      "source_statement": "Section V, p. 13 of arXiv:2509.08284v2 asks whether Proposition 7 extends without the two within-pair equal-length constraints. Section IV A, p. 8 supplies the incompatible-pair context and the reverse implication."
+    },
+    "dependencies": "The target imports Mathlib for finite products, matrix order, trace and Euclidean norms. The paper correspondence uses Definitions 1, 2, 4 and 5 and Eqs. (3), (4) and (7). The solution candidate cites the fixed TrureTuring declaration.",
+    "domains": "The vectors lie in three-dimensional real Euclidean space and the states are trace-one positive matrices on a single qubit. The comparison covers every subset of those states and uses the product of two binary outcome sets for each witness.",
+    "nonvacuity": "Equation (4) makes orthogonal vectors of lengths one and four fifths an incompatible pair. The pair can be used on both sides, with the identity permutation and two positive signs.",
+    "preparer": "site-publication-a147243dd75a69d40def18f648d39e27f628a960",
+    "reviewer": "site-review-Au3ZUQYziS-BjPWNvSerlb_Bv9etTryaAQy8wQpkweM",
+    "source_sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344",
+    "target_digest": "2991df4145bd642bf24ce3c92478c597f2de9a20dfdca8c7c412c8b3a14302d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kensei Torii",
+      "Ryo Takakura",
+      "Ryotaro Imamura"
+    ],
+    "locator": "§V, p. 13, paragraph beginning “Concrete analysis of higher-dimensional systems”, sentences beginning “Future work will also address the generalization of Proposition 7”. The incompatible-pair scope and the relabelling direction are discussed in §IV A, p. 8. Proposition 7 is stated on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Torii, Takakura and Imamura prove the equal-length case in Proposition 7 and the mutually unbiased case in Theorem 1. They observe in §IV A that exchanging the observables and relabelling their outcomes preserve operational equivalence. TrureTuring’s fixed QubitIncompatibilityRigidity.result proves the full biconditional for all incompatible pairs of unbiased binary qubit observables.",
+    "revision": "a147243dd75a69d40def18f648d39e27f628a960",
+    "sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344"
+  },
+  "source_digest": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344",
+  "sources": {
+    "README.md": {
+      "sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder CStarAlgebra\n\nabbrev ToriiQubit.Matrix₂ := Matrix (Fin 2) (Fin 2) ℂ\nabbrev ToriiQubit.BlochVector := EuclideanSpace ℝ (Fin 3)\n\n/-- Qubit density matrices are positive and have trace one. -/\ndef ToriiQubit.DensityState :=\n  {ρ : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- The Pauli matrix combination with real coefficients `v`. -/\nnoncomputable def ToriiQubit.bloch (v : ToriiQubit.BlochVector) : ToriiQubit.Matrix₂ :=\n  !![(v 2 : ℂ), (v 0 : ℂ) - Complex.I * (v 1 : ℂ);\n    (v 0 : ℂ) + Complex.I * (v 1 : ℂ), -(v 2 : ℂ)]\n\n/-- The effects in Eq. (3), with indices 0 and 1 denoting the two signs. -/\nnoncomputable def ToriiQubit.effect (v : ToriiQubit.BlochVector) (s : Fin 2) :\n    ToriiQubit.Matrix₂ :=\n  (1 / 2 : ℂ) • ((1 : ToriiQubit.Matrix₂) +\n    (if s = 0 then (1 : ℂ) else -1) • ToriiQubit.bloch v)\n\ndef ToriiQubit.IsPOVM (G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂) : Prop :=\n  (∀ x, (G x).PosSemidef) ∧ ∑ x, G x = 1\n\nnoncomputable def ToriiQubit.marginal (G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂)\n    (i s : Fin 2) : ToriiQubit.Matrix₂ :=\n  if i = 0 then ∑ t : Fin 2, G (s, t) else ∑ t : Fin 2, G (t, s)\n\n/-- Definition 2 for a pair of binary qubit observables. -/\ndef ToriiQubit.SCompatible (S : Set ToriiQubit.DensityState)\n    (a : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ∃ G : Fin 2 × Fin 2 → ToriiQubit.Matrix₂, ToriiQubit.IsPOVM G ∧\n    ∀ ρ ∈ S, ∀ i s : Fin 2,\n      Matrix.trace (CStarMatrix.ofMatrix.symm ρ.1 * ToriiQubit.marginal G i s) =\n        Matrix.trace (CStarMatrix.ofMatrix.symm ρ.1 * ToriiQubit.effect (a i) s)\n\ndef ToriiQubit.Incompatible (a : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ¬ ToriiQubit.SCompatible (Set.univ : Set ToriiQubit.DensityState) a\n\ndef ToriiQubit.SignedPermutation (a b : Fin 2 → ToriiQubit.BlochVector) : Prop :=\n  ∃ (π : Equiv.Perm (Fin 2)) (ε : Fin 2 → ℝ),\n    (∀ i, ε i = 1 ∨ ε i = -1) ∧ ∀ i, b i = ε i • a (π i)\n\n/-- Operational equivalence for two incompatible pairs with arbitrary Bloch lengths. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : Fin 2 → ToriiQubit.BlochVector,\n    (∀ i, ‖a i‖ ≤ 1) → (∀ i, ‖b i‖ ≤ 1) →\n    ToriiQubit.Incompatible a → ToriiQubit.Incompatible b →\n    ((∀ S : Set ToriiQubit.DensityState, ToriiQubit.SCompatible S a ↔\n        ToriiQubit.SCompatible S b) ↔ ToriiQubit.SignedPermutation a b)\n",
+    "state": "preparing",
+    "target_digest": "2991df4145bd642bf24ce3c92478c597f2de9a20dfdca8c7c412c8b3a14302d3"
+  },
+  "target_id": "proposition"
+}
