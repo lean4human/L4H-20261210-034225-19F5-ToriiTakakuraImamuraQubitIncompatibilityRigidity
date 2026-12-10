@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034225-19F5-ToriiTakakuraImamuraQubitIncompatibilityRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal D(\\mathbb C^2)$ be the set of positive semidefinite $2\\times2$ complex matrices of trace one. For a Bloch vector $v\\in\\mathbb R^3$ with $\\|v\\|\\le 1$, the unbiased binary observable $A^v$ has effects\n$$\nA^v(s)=\\tfrac12(I+s\\,v\\cdot\\sigma),\\qquad s\\in\\{-1,1\\},\n$$\nwhere $\\sigma=(\\sigma_x,\\sigma_y,\\sigma_z)$ is the Pauli triple.\n\nFor $S\\subseteq\\mathcal D(\\mathbb C^2)$, a pair $A=(A^{a_1},A^{a_2})$ is $S$-compatible if there exists a four-outcome POVM $G=(G_{st})_{s,t\\in\\{-1,1\\}}$, with each $G_{st}\\succeq0$ and $\\sum_{s,t}G_{st}=I$, such that for all $\\rho\\in S$ and all signs $s,t$,\n$$\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{su}\\right)=\\operatorname{Tr}(\\rho A^{a_1}(s)),\n\\qquad\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{ut}\\right)=\\operatorname{Tr}(\\rho A^{a_2}(t)).\n$$\nThe sums over $u$ run over both signs. A pair is incompatible if it fails this condition for $S=\\mathcal D(\\mathbb C^2)$.\n\nLet $A=(A^{a_1},A^{a_2})$ and $B=(A^{b_1},A^{b_2})$ be two incompatible pairs. Is it true that\n$$\n\\bigl[\\forall S\\subseteq\\mathcal D(\\mathbb C^2),\\\n A\\text{ is }S\\text{-compatible}\\ \\Longleftrightarrow\\\n B\\text{ is }S\\text{-compatible}\\bigr]\n \\ \\Longleftrightarrow\\\n \\bigl[\\exists \\pi\\in\\mathfrak S_2,\\ \\exists\\varepsilon_1,\\varepsilon_2\\in\\{-1,1\\},\\\n b_i=\\varepsilon_i a_{\\pi(i)}\\text{ for }i=1,2\\bigr]?\n$$\nThe Bloch lengths may vary independently in the closed unit ball, subject to the two incompatibility assumptions.",
+          "title": "Operational equivalence of incompatible unbiased qubit pairs (Torii–Takakura–Imamura, Proposition 7 generalization)",
+          "value": "This asks whether the full family of restricted state sets that detect incompatibility determines an incompatible pair up to relabelling, even when the two observables have different sharpness."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal D(\\mathbb C^2)$ 是迹为一的 $2\\times2$ 复半正定矩阵全体。对满足 $\\|v\\|\\le 1$ 的布洛赫向量 $v\\in\\mathbb R^3$，无偏二结果可观测量 $A^v$ 的效应为\n$$\nA^v(s)=\\tfrac12(I+s\\,v\\cdot\\sigma),\\qquad s\\in\\{-1,1\\},\n$$\n其中 $\\sigma=(\\sigma_x,\\sigma_y,\\sigma_z)$ 是泡利矩阵三元组。\n\n对 $S\\subseteq\\mathcal D(\\mathbb C^2)$，若存在四结果 POVM $G=(G_{st})_{s,t\\in\\{-1,1\\}}$，满足各 $G_{st}\\succeq0$ 且 $\\sum_{s,t}G_{st}=I$，并且对所有 $\\rho\\in S$ 与所有符号 $s,t$ 均有\n$$\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{su}\\right)=\\operatorname{Tr}(\\rho A^{a_1}(s)),\n\\qquad\n\\operatorname{Tr}\\!\\left(\\rho\\sum_u G_{ut}\\right)=\\operatorname{Tr}(\\rho A^{a_2}(t)),\n$$\n则称 $A=(A^{a_1},A^{a_2})$ 为 $S$-相容。求和指标 $u$ 遍历两个符号。若一对可观测量在 $S=\\mathcal D(\\mathbb C^2)$ 时不满足该条件，则称这一对不相容。\n\n设 $A=(A^{a_1},A^{a_2})$ 和 $B=(A^{b_1},A^{b_2})$ 均不相容。下列等价关系是否成立？\n$$\n\\bigl[\\forall S\\subseteq\\mathcal D(\\mathbb C^2),\\\n A\\text{ 为 }S\\text{-相容}\\ \\Longleftrightarrow\\\n B\\text{ 为 }S\\text{-相容}\\bigr]\n \\ \\Longleftrightarrow\\\n \\bigl[\\exists \\pi\\in\\mathfrak S_2,\\ \\exists\\varepsilon_1,\\varepsilon_2\\in\\{-1,1\\},\\\n b_i=\\varepsilon_i a_{\\pi(i)}\\quad(i=1,2)\\bigr].\n$$\n在满足两对均不相容的条件下，四个布洛赫向量可在闭单位球内独立取值。",
+          "title": "不相容无偏量子比特可观测量对的操作等价性（Torii–Takakura–Imamura 命题 7 的推广）",
+          "value": "这道题考察所有能够检出不相容性的受限态集能否确定一对不相容可观测量，只容许交换可观测量与重标记结果。它涵盖同一对中两个可观测量的锐度不同的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kensei Torii",
+          "Ryo Takakura",
+          "Ryotaro Imamura"
+        ],
+        "locator": "§V, p. 13, paragraph beginning “Concrete analysis of higher-dimensional systems”, sentences beginning “Future work will also address the generalization of Proposition 7”. The incompatible-pair scope and the relabelling direction are discussed in §IV A, p. 8. Proposition 7 is stated on p. 9.",
+        "path": "README.md",
+        "prior_credit": "Torii, Takakura and Imamura prove the equal-length case in Proposition 7 and the mutually unbiased case in Theorem 1. They observe in §IV A that exchanging the observables and relabelling their outcomes preserve operational equivalence. TrureTuring’s fixed QubitIncompatibilityRigidity.result proves the full biconditional for all incompatible pairs of unbiased binary qubit observables.",
+        "revision": "a147243dd75a69d40def18f648d39e27f628a960",
+        "sha256": "0d2fb6da87ae71642c7063b8fd5c75a6b45c277b5520ce874c2c9be662b33344"
+      },
+      "state": "preparing",
+      "target_digest": "2991df4145bd642bf24ce3c92478c597f2de9a20dfdca8c7c412c8b3a14302d3"
+    }
+  }
 }
